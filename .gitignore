@@ -1,0 +1,12 @@
+# Original source files (the website uses the optimised copies in assets/)
+*.docx
+/Profile Photo.jpg
+/Study Tour Photo.JPG
+/This photo.jpg
+cv-source/
+/University *.jpg
+/University *.jpeg
+
+# Build helpers
+_work/
+node_modules/
