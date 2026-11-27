@@ -52,14 +52,20 @@
       </article>`;
   }).join('');
 
-  $('#indexList').innerHTML = projects.map((p, i) => `
+  $('#indexList').innerHTML = projects.map((p, i) => {
+    const label = p.titleEn || p.title;
+    return `
     <li style="--i:${i}">
       <a href="#project-${pad(i + 1)}" data-index-link data-img="${p.image ? img(p.image) : ''}">
         <span class="i-num">${pad(i + 1)}</span>
-        <span class="i-title${isBn(p.titleEn || p.title) ? ' is-bn' : ''}">${esc(p.titleEn || p.title)}</span>
-        <span class="i-sem">${esc(p.type)} · ${esc(p.semester)}</span>
+        <span class="i-main">
+          <span class="i-type">${esc(p.type)}</span>
+          <span class="i-title${isBn(label) ? ' is-bn' : ''}">${esc(label)}</span>
+        </span>
+        <span class="i-sem">${esc(p.semester)}</span>
       </a>
-    </li>`).join('');
+    </li>`;
+  }).join('');
 
   /* ---------------- thumbnail clips: play only while on screen ---------------- */
   if (!reduceMotion && 'IntersectionObserver' in window) {
@@ -285,7 +291,6 @@
     if (!hasGsap) document.documentElement.classList.remove('js');
     else {
       $('.loader').remove();
-      $('.hero-mask').remove();
       gsap.set('.fade-up', { opacity: 1, y: 0 });
       $$('[data-count]').forEach(el => (el.textContent = el.dataset.count));
     }
@@ -321,14 +326,7 @@
     });
   }
 
-  /* hide nav on scroll down, show on scroll up */
-  const nav = $('.nav');
-  ScrollTrigger.create({
-    start: 0, end: 'max',
-    onUpdate: self => nav.classList.toggle('is-hidden', self.direction === 1 && self.scroll() > window.innerHeight * 0.5)
-  });
-
-  /* ---------- loader ---------- */
+  /* ---------- loader + simple hero intro (no mask zoom) ---------- */
   const heroLines = $$('.hero-title .line > span, .hero-content .reveal-line > span');
   gsap.set(heroLines, { yPercent: 115 });
   gsap.set('.hero-hint, .hero-top', { opacity: 0 });
@@ -346,73 +344,34 @@
     document.fonts ? document.fonts.ready : Promise.resolve(),
     new Promise(r => loadTl.eventCallback('onComplete', r))
   ]);
-  /* never keep visitors waiting on a slow connection */
   const timeout = new Promise(r => setTimeout(r, 5000));
 
   gsap.set('.loader', { clipPath: 'inset(0% 0% 0% 0%)' });
   const portrait = window.innerWidth < window.innerHeight;
   const pan = portrait
     ? [{ objectPosition: '40% 50%' }, { objectPosition: '60% 50%' }]
-    : [{ objectPosition: '50% 12%', xPercent: 4 }, { objectPosition: '50% 36%', xPercent: 0 }];
+    : [{ objectPosition: '50% 18%', xPercent: 2 }, { objectPosition: '50% 32%', xPercent: 0 }];
   gsap.set('.hero-img', { x: 0, ...pan[0] });
-
-  /* on tall screens, frame the viewBox tightly around the name so it fills the width */
-  function fitMask() {
-    if (!portrait) return;
-    try {
-      const b = $('#maskText').getBBox();
-      const padX = b.width * 0.06, padY = b.height * 0.1;
-      $('.hero-mask').setAttribute('viewBox', `${b.x - padX} ${b.y - padY} ${b.width + padX * 2} ${b.height + padY * 2}`);
-    } catch (_) { /* keep default */ }
-  }
 
   Promise.race([ready, timeout]).then(() => {
     window.scrollTo(0, 0);
     lenis && lenis.scrollTo(0, { immediate: true, force: true });
-    fitMask();
-    const origin = zoomOrigin();
-    gsap.set('#maskText, #maskOutline', { svgOrigin: origin, scale: 0.92, opacity: 0 });
-    gsap.set('.hero-img', { filter: 'brightness(1.35) contrast(1.05)' });
-    gsap.set('.hero-shade', { opacity: 0 });
-    gsap.set('.hero-bg', { filter: 'blur(30px) brightness(0.9)' });
     gsap.timeline({
-      onComplete: () => { $('.loader').remove(); setupHero(origin); startScroll(); ScrollTrigger.refresh(); }
+      onComplete: () => { $('.loader').remove(); setupHero(); startScroll(); ScrollTrigger.refresh(); }
     })
       .to('.loader-name span, .loader-count, .loader-bar', { yPercent: -110, opacity: 0, duration: 0.6, stagger: 0.04, ease: 'power3.in' })
       .to('.loader', { clipPath: 'inset(0% 0% 100% 0%)', duration: 1, ease: 'expo.inOut' }, '-=0.15')
-      .to('#maskText, #maskOutline', { scale: 1.08, opacity: 1, duration: 1.6, ease: 'expo.out' }, '-=0.6')
-      .from('.hero-img', { scale: 1.06, duration: 2, ease: 'expo.out' }, '<')
+      .to(heroLines, { yPercent: 0, stagger: 0.06, duration: 1, ease: 'expo.out' }, '-=0.55')
+      .from('.hero-img', { scale: 1.08, duration: 1.8, ease: 'expo.out' }, '<')
       .to('.hero-hint, .hero-top', { opacity: 1, duration: 0.8 }, '-=1');
   });
 
-  /* the zoom heads into the stem of the "L" in "AL" so the screen fills with the photo */
-  function zoomOrigin() {
-    try {
-      const r = $('#maskLine2').getExtentOfChar(1);
-      return `${r.x + r.width * 0.25} ${r.y + r.height * 0.5}`;
-    } catch (_) {
-      return '800 450';
-    }
-  }
-
-  /* ---------- hero: zoom through the name ---------- */
-  function setupHero(origin) {
-    const text = $$('#maskText, #maskOutline');
-    const [ox, oy] = origin.split(' ');
-
-    const tl = gsap.timeline({
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=220%', scrub: 1, pin: true, anticipatePin: 1, refreshPriority: 1 }
+  /* soft pan while the hero is in view — no forced multi-screen zoom */
+  function setupHero() {
+    gsap.fromTo('.hero-img', pan[0], {
+      ...pan[1], ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
     });
-    tl.to('.hero-hint, .hero-top', { opacity: 0, duration: 0.1 }, 0)
-      .fromTo(text, { scale: 1.08 }, { scale: 90, svgOrigin: `${ox} ${oy}`, ease: 'power3.in', duration: 1, immediateRender: false }, 0)
-      .to('.hero-mask', { opacity: 0, duration: 0.2, ease: 'none' }, 0.8)
-      .to('.hero-img', { filter: 'brightness(1) contrast(1.05)', duration: 0.4, ease: 'none' }, 0.7)
-      .to('.hero-shade', { opacity: 1, duration: 0.4, ease: 'none' }, 0.75)
-      .to('.hero-bg', { filter: 'blur(30px) brightness(0.45)', duration: 0.4, ease: 'none' }, 0.7)
-      .fromTo('.hero-img', { scale: 1.02 }, { scale: 1, ease: 'power1.out', duration: 1.3, immediateRender: false }, 0)
-      .fromTo('.hero-img', pan[0], { ...pan[1], ease: 'sine.inOut', duration: 1.3, immediateRender: false }, 0)
-      .to(heroLines, { yPercent: 0, stagger: 0.06, duration: 0.3, ease: 'power3.out' }, 0.95)
-      .to({}, { duration: 0.25 });
   }
 
   /* ---------- statement: words light up while scrolling ---------- */
@@ -538,16 +497,7 @@
     onToggle: self => self.isActive && (wpNum.textContent = pad(i + 1))
   }));
 
-  /* ---------- gallery: horizontal scroll on larger screens ---------- */
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 761px)', () => {
-    const track = $('.gallery-track');
-    const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
-    gsap.to(track, {
-      x: () => -distance(), ease: 'none',
-      scrollTrigger: { trigger: '.gallery', start: 'top top', end: () => '+=' + distance(), pin: true, scrub: 1, invalidateOnRefresh: true }
-    });
-  });
+  /* gallery: optional sideways scroll only — visitors are not forced through every photo */
   gsap.to('.g-img img', {
     scale: 1, ease: 'none',
     scrollTrigger: { trigger: '.gallery', start: 'top bottom', end: 'bottom top', scrub: true }

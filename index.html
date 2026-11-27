@@ -30,11 +30,10 @@
 
   <!-- NAV -->
   <header class="nav">
-    <a href="#top" class="nav-logo" data-scroll>AAZ<sup>®</sup></a>
     <nav class="nav-links">
       <a href="#about" data-scroll>About</a>
-      <a href="#work" data-scroll>Work</a>
-      <a href="#cv" data-scroll>CV</a>
+      <a href="#work" data-scroll>Academic Work</a>
+      <a href="#professional" data-scroll>Professional Work</a>
       <a href="#contact" data-scroll>Contact</a>
     </nav>
     <button class="nav-index" type="button" aria-expanded="false" aria-controls="indexMenu">
@@ -44,38 +43,17 @@
 
   <main id="top">
 
-    <!-- HERO: name works as a window, scroll zooms through it -->
+    <!-- HERO: opens on the name + portrait (no mask-zoom scroll) -->
     <section class="hero">
       <div class="hero-stage">
         <img class="hero-bg" src="assets/img/hero.jpg" alt="" aria-hidden="true" />
         <img class="hero-img" src="assets/img/hero.jpg" alt="Portrait of Abdullah Al Zunaed" />
         <div class="hero-shade"></div>
 
-        <svg class="hero-mask" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-          <defs>
-            <mask id="nameMask" maskUnits="userSpaceOnUse" x="-8000" y="-8000" width="17600" height="16900">
-              <rect x="-8000" y="-8000" width="17600" height="16900" fill="#fff" />
-              <g id="maskText">
-                <text class="mask-line" x="800" y="300" text-anchor="middle" dominant-baseline="central">ABDULLAH</text>
-                <text class="mask-line" id="maskLine2" x="800" y="600" text-anchor="middle" dominant-baseline="central">AL ZUNAED</text>
-              </g>
-            </mask>
-            <linearGradient id="sunset" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#1a1917" />
-              <stop offset="1" stop-color="#0c0c0b" />
-            </linearGradient>
-          </defs>
-          <rect x="-8000" y="-8000" width="17600" height="16900" fill="url(#sunset)" mask="url(#nameMask)" />
-          <g id="maskOutline">
-            <text class="mask-line mask-outline" x="800" y="300" text-anchor="middle" dominant-baseline="central">ABDULLAH</text>
-            <text class="mask-line mask-outline" x="800" y="600" text-anchor="middle" dominant-baseline="central">AL ZUNAED</text>
-          </g>
-        </svg>
-
         <div class="hero-top">
           <span>Portfolio</span>
           <span>Media Studies &amp; Journalism</span>
-          <span>2023 — 2027</span>
+          <span>2023 — present</span>
         </div>
         <div class="hero-hint"><span>Scroll</span><i></i></div>
 
@@ -85,7 +63,7 @@
             <span class="line"><span>Abdullah</span></span>
             <span class="line"><span>Al Zunaed</span></span>
           </h1>
-          <p class="hero-sub reveal-line"><span>Journalist · Researcher · Visual Storyteller</span></p>
+          <p class="hero-sub reveal-line"><span>Journalist · Media Literacy Expert</span></p>
         </div>
       </div>
     </section>
@@ -93,7 +71,7 @@
     <!-- STATEMENT -->
     <section class="statement">
       <p class="statement-text" data-words>
-        In the time when a machine can replace the hand of an artist, and a doctored video can sell fake medicine to countless, the modern journalist must be more than a writer. They must be a <em>digital detective</em> and a <em>masterful storyteller.</em>
+        In a time when a doctored video can sell fake products, and the agencies responsible for public service sink deep into corruption, the modern journalist must be more than a writer. They must become a <em>digital detective</em> and a <em>masterful storyteller.</em>
       </p>
     </section>
 
@@ -117,33 +95,84 @@
         <p class="kicker">About</p>
         <h2 class="section-title" data-split>From theory to the field.</h2>
         <p class="fade-up">
-          I'm an undergraduate in the Department of Media Studies and Journalism at the University of Liberal Arts Bangladesh (ULAB), majoring in Digital Journalism with a minor in South Asian Studies.
+          I'm a graduate from the Department of Media Studies and Journalism at the University of Liberal Arts Bangladesh (ULAB), majoring in Digital Journalism with a minor in South Asian Studies.
         </p>
         <p class="fade-up">
           Alongside my studies I've worked as a concept artist, illustrator and comic book artist since 2018. That mix of journalism, research and visual art runs through everything here: undercover TV investigations, data stories, video art and bilingual features.
         </p>
         <p class="fade-up about-goal">
-          <strong>Career goal:</strong> journalistic research and investigative reporting, alongside my ongoing art practice.
+          <strong>Career goal:</strong> investigative journalism and media literacy — building public trust through verification, OSINT and clear storytelling.
         </p>
 
         <dl class="stats">
           <div><dt><span data-count="14">0</span></dt><dd>Academic projects</dd></div>
           <div><dt><span data-count="3.83" data-decimals="2">0</span></dt><dd>Current CGPA</dd></div>
-          <div><dt><span data-count="2027">0</span></dt><dd>Expected graduation</dd></div>
-          <div><dt><span data-count="2018">0</span></dt><dd>Drawing comics since</dd></div>
+          <div><dt>CQS</dt><dd>Internship</dd></div>
+          <div><dt><span data-count="2018">0</span></dt><dd>Art professional since</dd></div>
         </dl>
       </div>
     </section>
 
-    <!-- WORK -->
+    <!-- CV (sits with About) -->
+    <section class="cv about-cv" id="cv">
+      <div class="cv-head">
+        <p class="kicker">Curriculum Vitae</p>
+        <h2 class="section-title" data-split>Experience &amp; recognition.</h2>
+        <div class="cv-buttons fade-up">
+          <a class="btn btn-solid" href="assets/docs/Abdullah-Al-Zunaed-CV.pdf" target="_blank" rel="noopener">
+            <span>Download CV</span><i>↓</i>
+          </a>
+        </div>
+      </div>
+
+      <div class="cv-grid">
+        <div class="cv-col">
+          <h3>Work experience</h3>
+          <ul class="timeline">
+            <li class="fade-up"><span>Internship</span><strong>CQS</strong><em>Media / digital forensics &amp; verification work</em></li>
+            <li class="fade-up"><span>Jan 2025 — May 2025</span><strong>Ogopogo Studio, Dhaka</strong><em>Concept Artist, Illustrator</em></li>
+            <li class="fade-up"><span>Oct 2022 — Oct 2023</span><strong>Mana Bay, Dhaka</strong><em>Concept Artist, Illustrator for the largest water park in South Asia</em></li>
+            <li class="fade-up"><span>Jul 2018 — Present</span><strong>Cartoon People Comics, Dhaka</strong><em>Comic Book Artist</em></li>
+          </ul>
+
+          <h3>Education</h3>
+          <ul class="timeline">
+            <li class="fade-up"><span>Jan 2023 — Present</span><strong>University of Liberal Arts Bangladesh</strong><em>BA, Media Studies and Journalism · CGPA 3.83</em></li>
+          </ul>
+        </div>
+
+        <div class="cv-col">
+          <h3>Publications</h3>
+          <ul class="timeline">
+            <li class="fade-up"><strong>Holiyen</strong><em>Comic book with writer Mohammad Nazim Uddin, published by Cartoon People at the 2024 National Book Fair</em></li>
+            <li class="fade-up"><strong>Protibastob: Droho O Prem</strong><em>3rd issue of Dhaka Comics' yearly anthology of the best comic artists in Bangladesh</em></li>
+          </ul>
+
+          <h3 class="awards-heading">Awards</h3>
+          <ul class="timeline awards-list">
+            <li class="fade-up"><strong>TIB Anti-Corruption Cartoon Competition</strong><em>Winner, 2022 &amp; 2024</em></li>
+            <li class="fade-up"><strong>NESCAFÉ Canvas</strong><em>Winner</em></li>
+            <li class="fade-up"><strong>Femi Toon, ActionAid</strong><em>Memorandum of Participation</em></li>
+          </ul>
+
+          <h3>Skills &amp; tools</h3>
+          <ul class="chips fade-up">
+            <li>Investigative reporting</li><li>OSINT</li><li>Media literacy</li><li>Data visualisation</li><li>Mobile journalism</li><li>Bangla ⇄ English translation</li><li>Character &amp; environment design</li><li>Comic art</li><li>Photoshop</li><li>Clip Studio Paint</li><li>Procreate</li><li>Moho Animation</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACADEMIC WORK -->
     <section class="work" id="work">
       <header class="work-head">
-        <p class="kicker">Selected Work · 2023 — 2026</p>
+        <p class="kicker">Academic Work · 2023 — present</p>
         <h2 class="work-title">
           <span class="line"><span>Fourteen</span></span>
           <span class="line"><span class="outline">Stories</span></span>
         </h2>
-        <p class="work-intro fade-up">Research, features, installations, video art and investigations from my undergraduate years. Tap any project to read more.</p>
+        <p class="work-progress-label fade-up">Academic Progress</p>
+        <p class="work-intro fade-up">Fourteen coursework projects spanning research, features, installations, video art and investigations from my Media Studies and Journalism degree. Tap any project to read more.</p>
       </header>
 
       <div class="work-progress" aria-hidden="true">
@@ -166,14 +195,20 @@
       </blockquote>
     </section>
 
-    <!-- GALLERY (horizontal) -->
-    <section class="gallery">
+    <!-- GALLERY (optional horizontal scroll — not forced) -->
+    <section class="gallery" id="gallery">
       <div class="gallery-pin">
         <div class="gallery-head">
-          <p class="kicker">Beyond the classroom</p>
-          <h2 class="section-title">Field, class &amp; seminar.</h2>
+          <div class="gallery-head-row">
+            <div>
+              <p class="kicker">Beyond the classroom</p>
+              <h2 class="section-title">Field, class &amp; seminar.</h2>
+            </div>
+            <img class="gallery-ulab" src="assets/img/ulab-logo.png" alt="University of Liberal Arts Bangladesh" width="120" height="43" loading="lazy" />
+          </div>
+          <p class="gallery-hint fade-up">Scroll sideways to browse — you do not need to view every photo.</p>
         </div>
-        <div class="gallery-track">
+        <div class="gallery-track" tabindex="0" aria-label="Photo gallery, scroll horizontally">
           <figure class="g-item g-wide"><div class="g-img"><img src="assets/img/field-trip.jpg" alt="Field trip on climate change and community culture adaptation" loading="lazy" /></div><figcaption><b>01</b> Field trip: Climate Change &amp; Community Culture Adaptation, Spring 2025</figcaption></figure>
           <figure class="g-item g-tall"><div class="g-img"><img src="assets/img/presentation.jpg" alt="Presenting in class" loading="lazy" /></div><figcaption><b>02</b> Presenting in class</figcaption></figure>
           <figure class="g-item g-wide"><div class="g-img"><img src="assets/img/seminar.jpg" alt="Digital forensics seminar with ForensIQ" loading="lazy" /></div><figcaption><b>03</b> Digital forensics seminar with ForensIQ</figcaption></figure>
@@ -183,55 +218,67 @@
       </div>
     </section>
 
-    <!-- CV -->
-    <section class="cv" id="cv">
-      <div class="cv-head">
-        <p class="kicker">Curriculum Vitae</p>
-        <h2 class="section-title" data-split>Experience &amp; recognition.</h2>
-        <div class="cv-buttons fade-up">
-          <a class="btn btn-solid" href="assets/docs/Abdullah-Al-Zunaed-CV.pdf" target="_blank" rel="noopener">
-            <span>Download CV</span><i>↓</i>
-          </a>
-          <a class="btn" href="https://www.artstation.com/zunaed010" target="_blank" rel="noopener">
-            <span>Art portfolio</span><i>↗</i>
-          </a>
+    <!-- PROFESSIONAL WORK -->
+    <section class="professional" id="professional">
+      <header class="pro-head">
+        <p class="kicker">Professional Work</p>
+        <h2 class="section-title" data-split>Practice beyond the classroom.</h2>
+        <p class="pro-intro fade-up">Fact-checking, digital forensics literacy and visual art — work made for the public, not only for coursework.</p>
+      </header>
+
+      <article class="pro-card fade-up">
+        <div class="pro-card-media">
+          <img src="assets/img/factwatch-laptop.jpg" alt="Fact-Watch investigation into fake Facebook laptop shops" loading="lazy" />
         </div>
-      </div>
-
-      <div class="cv-grid">
-        <div class="cv-col">
-          <h3>Work experience</h3>
-          <ul class="timeline">
-            <li class="fade-up"><span>Jan 2025 — May 2025</span><strong>Ogopogo Studio, Dhaka</strong><em>Concept Artist, Illustrator</em></li>
-            <li class="fade-up"><span>Oct 2022 — Oct 2023</span><strong>Mana Bay, Dhaka</strong><em>Concept Artist, Illustrator for the largest water park in South Asia</em></li>
-            <li class="fade-up"><span>Jul 2018 — Present</span><strong>Cartoon People Comics, Dhaka</strong><em>Comic Book Artist</em></li>
-          </ul>
-
-          <h3>Education</h3>
-          <ul class="timeline">
-            <li class="fade-up"><span>Jan 2023 — 2027 (expected)</span><strong>University of Liberal Arts Bangladesh</strong><em>BA, Media Studies and Journalism · CGPA 3.83</em></li>
-          </ul>
+        <div class="pro-card-body">
+          <p class="pro-meta">Fact-Watch · Fact-check · Oct 2026</p>
+          <h3 class="pro-title is-bn">ভুয়া ফেসবুক পেজ থেকে অল্প দামে ল্যাপটপ বিক্রির নামে প্রতারণা</h3>
+          <p class="pro-title-en">Fraud via fake Facebook pages selling laptops at unrealistically low prices</p>
+          <p>
+            <strong>About Fact-Watch:</strong> Fact-Watch is a Bangladesh-based fact-checking initiative that verifies viral claims, online ads and manipulated media so the public can spot scams and misinformation.
+          </p>
+          <p>
+            As a contributor / trainee, I investigated a network of Facebook pages posing as “Daraz” laptop shops that advertised HP, Lenovo and Asus machines for a few thousand taka, then took advance bKash payments without delivering. The report traced recycled shop videos, Meta Ads Library listings and victim complaints, and rated the claim <em>False</em>.
+          </p>
+          <a class="btn" href="https://www.fact-watch.org/laptop/" target="_blank" rel="noopener"><span>Read on Fact-Watch</span><i>↗</i></a>
         </div>
+      </article>
 
-        <div class="cv-col">
-          <h3>Publications</h3>
-          <ul class="timeline">
-            <li class="fade-up"><strong>Holiyen</strong><em>Comic book with writer Mohammad Nazim Uddin, published by Cartoon People at the 2024 National Book Fair</em></li>
-            <li class="fade-up"><strong>Protibastob: Droho O Prem</strong><em>3rd issue of Dhaka Comics' yearly anthology of the best comic artists in Bangladesh</em></li>
-          </ul>
-
-          <h3>Awards</h3>
-          <ul class="timeline">
-            <li class="fade-up"><strong>TIB Anti-Corruption Cartoon Competition</strong><em>Winner, 2022 &amp; 2024</em></li>
-            <li class="fade-up"><strong>NESCAFÉ Canvas</strong><em>Winner</em></li>
-            <li class="fade-up"><strong>Femi Toon, ActionAid</strong><em>Memorandum of Participation</em></li>
-          </ul>
-
-          <h3>Skills &amp; tools</h3>
-          <ul class="chips fade-up">
-            <li>Investigative reporting</li><li>OSINT</li><li>Data visualisation</li><li>Mobile journalism</li><li>Bangla ⇄ English translation</li><li>Character &amp; environment design</li><li>Comic art</li><li>Photoshop</li><li>Clip Studio Paint</li><li>Procreate</li><li>Moho Animation</li>
-          </ul>
+      <article class="pro-card pro-card-forensiq fade-up">
+        <div class="pro-card-body">
+          <div class="forensiq-brand">
+            <img src="assets/img/forensiq/logo.jpg" alt="ForensIQ Digital Forensic Lab logo" width="220" height="80" loading="lazy" />
+          </div>
+          <p class="pro-meta">ULabs ForensIQ · CQS · Media literacy</p>
+          <h3 class="pro-title">ForensIQ sticker series</h3>
+          <p>
+            Four educational stickers designed for <strong>ULabs ForensIQ</strong> (under CQS), a digital forensic lab that teaches people how to spot doxxing, deepfakes, framing and manipulated content. The series turns dense media-literacy ideas into bold, shareable visuals.
+          </p>
         </div>
+        <div class="sticker-grid" role="list">
+          <figure class="sticker" role="listitem">
+            <img src="assets/img/forensiq/sticker-doxxing.jpg" alt="Doxxing sticker for ForensIQ" loading="lazy" />
+            <figcaption><strong>Doxxing</strong> — Non-consensual publishing of private information to harass someone.</figcaption>
+          </figure>
+          <figure class="sticker" role="listitem">
+            <img src="assets/img/forensiq/sticker-manipulated.jpg" alt="Manipulated content sticker for ForensIQ" loading="lazy" />
+            <figcaption><strong>Manipulated content</strong> — Intentionally altered information used to deceive an audience.</figcaption>
+          </figure>
+          <figure class="sticker" role="listitem">
+            <img src="assets/img/forensiq/sticker-framing.jpg" alt="Framing sticker for ForensIQ" loading="lazy" />
+            <figcaption><strong>Framing</strong> — Influencing interpretation through selective presentation.</figcaption>
+          </figure>
+          <figure class="sticker" role="listitem">
+            <img src="assets/img/forensiq/sticker-deepfake.jpg" alt="Deepfake sticker for ForensIQ" loading="lazy" />
+            <figcaption><strong>Deepfake</strong> — Hyper-realistic digital puppets controlled by AI.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <div class="pro-art fade-up">
+        <h3 class="pro-title">Art portfolio</h3>
+        <p>Concept art, illustration and comics since 2018 — separate from the academic journalism track, but part of how I think visually as a storyteller.</p>
+        <a class="btn" href="https://www.artstation.com/zunaed010" target="_blank" rel="noopener"><span>Open ArtStation</span><i>↗</i></a>
       </div>
     </section>
 
@@ -247,17 +294,14 @@
       <div class="contact-inner">
         <div class="contact-mails">
           <div>
-            <span class="contact-label">University</span>
-            <a class="contact-mail" href="mailto:abdullah.zunaed.msj@ulab.edu.bd">abdullah.zunaed.msj@ulab.edu.bd</a>
-          </div>
-          <div>
-            <span class="contact-label">Personal</span>
+            <span class="contact-label">Email</span>
             <a class="contact-mail" href="mailto:cartoonistzunaed@gmail.com">cartoonistzunaed@gmail.com</a>
           </div>
         </div>
         <div class="contact-links">
           <a href="https://www.artstation.com/zunaed010" target="_blank" rel="noopener">ArtStation ↗</a>
           <a href="assets/docs/Abdullah-Al-Zunaed-CV.pdf" target="_blank" rel="noopener">CV (PDF) ↗</a>
+          <a href="https://www.fact-watch.org/laptop/" target="_blank" rel="noopener">Fact-Watch ↗</a>
         </div>
         <div class="contact-foot">
           <span>© <span id="year">2026</span> Abdullah Al Zunaed</span>

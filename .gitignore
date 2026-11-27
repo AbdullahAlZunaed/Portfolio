@@ -10,3 +10,6 @@ cv-source/
 # Build helpers
 _work/
 node_modules/
+
+# Source sticker dumps (optimised copies live in assets/img/forensiq/)
+Stickers for ForensIQ/
