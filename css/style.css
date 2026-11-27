@@ -480,10 +480,6 @@ em { font-style: normal; background: var(--grad); -webkit-background-clip: text;
   width: min(120px, 28vw); height: auto; opacity: 0.38; filter: grayscale(0.2);
   margin-bottom: 0.35rem;
 }
-.gallery-hint {
-  margin-top: 0.85rem; max-width: 48ch;
-  font-size: 0.9rem; color: var(--muted);
-}
 .gallery-track {
   display: flex; gap: clamp(1rem, 2.5vw, 2.5rem);
   padding: 0.5rem var(--pad) 1.25rem;
