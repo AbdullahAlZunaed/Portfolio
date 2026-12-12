@@ -111,14 +111,6 @@
     else (typeof target === 'number' ? window.scrollTo({ top: target, behavior: 'smooth' }) : target.scrollIntoView({ behavior: 'smooth' }));
   };
 
-  $$('[data-scroll]').forEach(a => a.addEventListener('click', e => {
-    const id = a.getAttribute('href');
-    e.preventDefault();
-    if (id === '#top') return scrollTo(0);
-    const el = $(id);
-    if (el) scrollTo(el);
-  }));
-
   /* ---------------- index menu ---------------- */
   const menuBtn = $('.nav-index');
   const menu = $('#indexMenu');
@@ -128,12 +120,26 @@
     menu.setAttribute('aria-hidden', !open);
     open ? stopScroll() : startScroll();
   };
+  const goTo = (id, delay = 0) => {
+    const run = () => {
+      if (id === '#top') return scrollTo(0);
+      const el = $(id);
+      if (el) scrollTo(el);
+    };
+    delay ? setTimeout(run, delay) : run();
+  };
   menuBtn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  $$('[data-scroll]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const id = a.getAttribute('href');
+    const menuWasOpen = document.body.classList.contains('menu-open');
+    if (menuWasOpen) setMenu(false);
+    goTo(id, menuWasOpen ? 350 : 0);
+  }));
   $$('[data-index-link]').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
     setMenu(false);
-    const el = $(a.getAttribute('href'));
-    setTimeout(() => el && scrollTo(el), 350);
+    goTo(a.getAttribute('href'), 350);
   }));
 
   const preview = $('.index-preview');
